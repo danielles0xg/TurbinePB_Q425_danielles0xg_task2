@@ -1,0 +1,430 @@
+// Complete txtx deployment runbook for escrow_vault Solana program
+// Access tutorials and documentation at https://docs.txtx.sh
+
+// ============================================================================
+// ADDON CONFIGURATION - Define blockchain network settings
+// ============================================================================
+// Network settings are loaded from txtx.yml environments section
+
+addon "svm" {
+    network_id = input.network_id
+    rpc_api_url = input.rpc_api_url
+}
+
+// ============================================================================
+// VARIABLES - Local configuration
+// ============================================================================
+// Most configuration comes from txtx.yml via `input.*`
+// These variables are for internal use within the runbook
+
+variable "program_name" {
+    description = "Anchor project name"
+    value = "escrow_vault"
+}
+
+// ============================================================================
+// SIGNERS - Define transaction signers
+// ============================================================================
+// You can use either secret_key (base58/array) or keypair_path (file path)
+// Uncomment the method you prefer
+
+// Option 1: Using secret keys from environment variables
+// signer "deployer" "svm::secret_key" {
+//     description = "Program deployer and upgrade authority"
+//     secret_key = env.DEPLOYER_SECRET_KEY
+// }
+
+// signer "maker" "svm::secret_key" {
+//     description = "Maker account for creating offers"
+//     secret_key = env.MAKER_SECRET_KEY
+// }
+
+// signer "taker" "svm::secret_key" {
+//     description = "Taker account for accepting offers"
+//     secret_key = env.TAKER_SECRET_KEY
+// }
+
+// Option 2: Using keypair files (recommended)
+// Note: svm::web_wallet with mnemonic_path works for file-based keypairs
+signer "deployer" "svm::web_wallet" {
+    description = "Program deployer and upgrade authority"
+    mnemonic_path = env.DEPLOYER_KEYPAIR_PATH
+}
+
+signer "maker" "svm::web_wallet" {
+    description = "Maker account for creating offers"
+    mnemonic_path = env.MAKER_KEYPAIR_PATH
+}
+
+signer "taker" "svm::web_wallet" {
+    description = "Taker account for accepting offers"
+    mnemonic_path = env.TAKER_KEYPAIR_PATH
+}
+
+// ============================================================================
+// DEPLOYMENT ACTIONS
+// ============================================================================
+
+action "deploy_escrow_vault" "svm::deploy_program" {
+    description = "Deploy the escrow_vault program to Solana"
+
+    // Load program from Anchor project
+    program = svm::get_program_from_anchor_project(variable.program_name)
+
+    // Set deployer as authority and payer
+    authority = signer.deployer
+    payer = signer.deployer
+
+    // Auto-extend program account for upgrades
+    auto_extend = true
+
+    // Wait for confirmed commitment
+    commitment_level = "confirmed"
+
+    postcondition {
+        condition = action.self.program_id != null
+        otherwise = "halt"
+        message = "Program deployment failed"
+    }
+}
+
+// ============================================================================
+// INSTRUCTION INVOCATIONS - Example usage of escrow_vault instructions
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. MAKE_OFFER - Create a new escrow offer
+// ----------------------------------------------------------------------------
+
+action "make_offer" "svm::process_instructions" {
+    description = "Create an escrow offer to swap token A for token B"
+
+    instruction {
+        program_idl = action.deploy_escrow_vault.program_idl
+        program_id = action.deploy_escrow_vault.program_id
+        instruction_name = "make_offer"
+
+        // Instruction arguments: id, token_a_offered_amount, token_b_wanted_amount
+        instruction_args = [
+            input.offer_id_example,
+            input.token_a_offered_amount_example,
+            input.token_b_wanted_amount_example
+        ]
+
+        // Define all required accounts
+        accounts {
+            associated_token_program {
+                public_key = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+            }
+            token_program {
+                public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            }
+            system_program {
+                public_key = svm::system_program_id()
+            }
+            maker {
+                public_key = signer.maker.public_key
+            }
+            token_mint_a {
+                public_key = input.token_mint_a_example
+            }
+            token_mint_b {
+                public_key = input.token_mint_b_example
+            }
+            maker_token_account_a {
+                // ATA derived for maker + token_mint_a
+                public_key = svm::find_associated_token_address(
+                    signer.maker.public_key,
+                    input.token_mint_a_example
+                )
+            }
+            offer {
+                // PDA: seeds = ["offer", id.to_le_bytes()]
+                public_key = svm::find_pda(
+                    action.deploy_escrow_vault.program_id,
+                    ["offer", svm::encode_u64_le(input.offer_id_example)]
+                ).pda
+            }
+            vault {
+                // ATA owned by offer PDA for token_mint_a
+                public_key = svm::find_associated_token_address(
+                    svm::find_pda(
+                        action.deploy_escrow_vault.program_id,
+                        ["offer", svm::encode_u64_le(input.offer_id_example)]
+                    ).pda,
+                    input.token_mint_a_example
+                )
+            }
+        }
+
+        payer {
+            public_key = signer.maker.public_key
+        }
+    }
+
+    signers = [signer.maker]
+    commitment_level = "confirmed"
+
+    postcondition {
+        condition = action.self.signature != null
+        otherwise = "halt"
+        message = "Failed to create offer"
+    }
+}
+
+// ----------------------------------------------------------------------------
+// 2. TAKE_OFFER - Accept and complete an escrow offer
+// ----------------------------------------------------------------------------
+
+action "take_offer" "svm::process_instructions" {
+    description = "Accept an existing escrow offer and complete the swap"
+    depends_on = [action.make_offer]
+
+    instruction {
+        program_idl = action.deploy_escrow_vault.program_idl
+        program_id = action.deploy_escrow_vault.program_id
+        instruction_name = "take_offer"
+
+        // No instruction arguments required
+        instruction_args = []
+
+        // Define all required accounts
+        accounts {
+            associated_token_program {
+                public_key = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+            }
+            token_program {
+                public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            }
+            system_program {
+                public_key = svm::system_program_id()
+            }
+            taker {
+                public_key = signer.taker.public_key
+            }
+            maker {
+                public_key = signer.maker.public_key
+            }
+            token_mint_a {
+                public_key = input.token_mint_a_example
+            }
+            token_mint_b {
+                public_key = input.token_mint_b_example
+            }
+            taker_token_account_a {
+                public_key = svm::find_associated_token_address(
+                    signer.taker.public_key,
+                    input.token_mint_a_example
+                )
+            }
+            taker_token_account_b {
+                public_key = svm::find_associated_token_address(
+                    signer.taker.public_key,
+                    input.token_mint_b_example
+                )
+            }
+            maker_token_account_b {
+                public_key = svm::find_associated_token_address(
+                    signer.maker.public_key,
+                    input.token_mint_b_example
+                )
+            }
+            offer {
+                public_key = svm::find_pda(
+                    action.deploy_escrow_vault.program_id,
+                    ["offer", svm::encode_u64_le(input.offer_id_example)]
+                ).pda
+            }
+            vault {
+                public_key = svm::find_associated_token_address(
+                    svm::find_pda(
+                        action.deploy_escrow_vault.program_id,
+                        ["offer", svm::encode_u64_le(input.offer_id_example)]
+                    ).pda,
+                    input.token_mint_a_example
+                )
+            }
+        }
+
+        payer {
+            public_key = signer.taker.public_key
+        }
+    }
+
+    signers = [signer.taker]
+    commitment_level = "confirmed"
+
+    postcondition {
+        condition = action.self.signature != null
+        otherwise = "halt"
+        message = "Failed to take offer"
+    }
+}
+
+// ----------------------------------------------------------------------------
+// 3. REFUND_OFFER - Cancel an offer and retrieve deposited tokens
+// ----------------------------------------------------------------------------
+
+action "refund_offer" "svm::process_instructions" {
+    description = "Refund an escrow offer and return tokens to maker"
+
+    // Note: This action is commented out by default as it would conflict with take_offer
+    // Uncomment and adjust dependencies when you want to test refund instead of take
+
+    instruction {
+        program_idl = action.deploy_escrow_vault.program_idl
+        program_id = action.deploy_escrow_vault.program_id
+        instruction_name = "refund_offer"
+
+        // No instruction arguments required
+        instruction_args = []
+
+        // Define all required accounts
+        accounts {
+            token_program {
+                public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            }
+            system_program {
+                public_key = svm::system_program_id()
+            }
+            maker {
+                public_key = signer.maker.public_key
+            }
+            token_mint_a {
+                public_key = input.token_mint_a_example
+            }
+            maker_token_account_a {
+                public_key = svm::find_associated_token_address(
+                    signer.maker.public_key,
+                    input.token_mint_a_example
+                )
+            }
+            offer {
+                public_key = svm::find_pda(
+                    action.deploy_escrow_vault.program_id,
+                    ["offer", svm::encode_u64_le(input.offer_id_example)]
+                ).pda
+            }
+            vault {
+                public_key = svm::find_associated_token_address(
+                    svm::find_pda(
+                        action.deploy_escrow_vault.program_id,
+                        ["offer", svm::encode_u64_le(input.offer_id_example)]
+                    ).pda,
+                    input.token_mint_a_example
+                )
+            }
+        }
+
+        payer {
+            public_key = signer.maker.public_key
+        }
+    }
+
+    signers = [signer.maker]
+    commitment_level = "confirmed"
+
+    postcondition {
+        condition = action.self.signature != null
+        otherwise = "halt"
+        message = "Failed to refund offer"
+    }
+}
+
+// ============================================================================
+// OUTPUTS - Display deployment and transaction results
+// ============================================================================
+
+output "program_id" {
+    description = "Deployed escrow_vault program ID"
+    value = action.deploy_escrow_vault.program_id
+}
+
+output "program_idl_path" {
+    description = "Path to program IDL"
+    value = action.deploy_escrow_vault.program_idl
+}
+
+output "deployment_signature" {
+    description = "Program deployment transaction signature"
+    value = action.deploy_escrow_vault.signature
+}
+
+output "deployment_slot" {
+    description = "Slot number where program was deployed"
+    value = action.deploy_escrow_vault.slot
+}
+
+output "make_offer_signature" {
+    description = "make_offer transaction signature"
+    value = action.make_offer.signature
+}
+
+output "make_offer_slot" {
+    description = "Slot number for make_offer transaction"
+    value = action.make_offer.slot
+}
+
+output "offer_pda" {
+    description = "Offer PDA address"
+    value = svm::find_pda(
+        action.deploy_escrow_vault.program_id,
+        ["offer", svm::encode_u64_le(input.offer_id_example)]
+    ).pda
+}
+
+output "vault_address" {
+    description = "Vault token account address"
+    value = svm::find_associated_token_address(
+        svm::find_pda(
+            action.deploy_escrow_vault.program_id,
+            ["offer", svm::encode_u64_le(input.offer_id_example)]
+        ).pda,
+        input.token_mint_a_example
+    )
+}
+
+output "take_offer_signature" {
+    description = "take_offer transaction signature (if executed)"
+    value = action.take_offer.signature
+}
+
+output "refund_offer_signature" {
+    description = "refund_offer transaction signature (if executed)"
+    value = action.refund_offer.signature
+}
+
+// ============================================================================
+// USAGE INSTRUCTIONS
+// ============================================================================
+
+// To use this runbook:
+//
+// 1. Set environment variables for signers (using keypair files):
+//    export DEPLOYER_KEYPAIR_PATH="~/.config/solana/id.json"
+//    export MAKER_KEYPAIR_PATH="~/.config/solana/maker.json"
+//    export TAKER_KEYPAIR_PATH="~/.config/solana/taker.json"
+//
+//    Or if using secret keys directly:
+//    export DEPLOYER_SECRET_KEY="your_base58_or_array_secret_key"
+//    export MAKER_SECRET_KEY="your_base58_or_array_secret_key"
+//    export TAKER_SECRET_KEY="your_base58_or_array_secret_key"
+//
+// 2. Configure environment in txtx.yml or override via CLI:
+//    - All configuration is now loaded from txtx.yml environments
+//    - Edit txtx.yml to adjust settings for each environment
+//    - Or use CLI: txtx run deploy --env devnet --input token_mint_a_example=XXX
+//
+// 3. Ensure maker has sufficient token A balance before making an offer
+//
+// 4. Ensure taker has sufficient token B balance before taking an offer
+//
+// 5. Run the runbook:
+//    txtx run deploy --env devnet
+//    or with custom inputs:
+//    txtx run deploy --env testnet --input offer_id_example=2
+//
+// 6. To test different flows:
+//    - make_offer + take_offer: Full swap workflow
+//    - make_offer + refund_offer: Cancel offer workflow
+//    (Comment out conflicting actions as needed)

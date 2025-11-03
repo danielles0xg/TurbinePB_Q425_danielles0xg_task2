@@ -1,0 +1,20 @@
+[toolchain]
+anchor_version = "0.31.1"
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+escrow_vault = "Fg4Z535CdMU5cBoKJG2VWTGJFQggBWWkqJBMMFbGvezA"
+
+[registry]
+url = "https://api.devnet.solana.com"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npx tsx .tests/create-codama-client.ts; npx tsx --test --test-reporter=spec tests/*.ts"

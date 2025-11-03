@@ -1,0 +1,29 @@
+---
+name: Escrow Vault
+id: escrow-vault
+description: Token escrow and swap protocol on Solana - deployment and management
+
+runbooks:
+  - name: deploy
+    id: deploy
+    description: Deploy escrow_vault program and execute test instructions
+    location: runbooks/deployments/deploy.tx
+    state:
+      location: states/deploy
+
+environments:
+  # Development network for testing
+  devnet:
+    # Network Configuration
+    network_id: devnet
+    rpc_api_url: https://api.devnet.solana.com
+    commitment_level: confirmed
+
+    # Example Token Mints (Devnet USDC and USDT)
+    token_mint_a_example: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"  # Devnet USDC
+    token_mint_b_example: "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"  # Devnet USDT
+
+    # Offer Configuration
+    offer_id_example: 1
+    token_a_offered_amount_example: 1000000000 
+    token_b_wanted_amount_example: 2000000000
