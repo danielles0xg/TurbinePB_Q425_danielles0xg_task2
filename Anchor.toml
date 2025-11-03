@@ -7,7 +7,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-escrow_vault = "Fg4Z535CdMU5cBoKJG2VWTGJFQggBWWkqJBMMFbGvezA"
+escrow_vault = "CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek"
 
 [registry]
 url = "https://api.devnet.solana.com"

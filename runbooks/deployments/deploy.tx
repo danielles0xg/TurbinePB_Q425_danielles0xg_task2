@@ -45,20 +45,19 @@ variable "program_name" {
 // }
 
 // Option 2: Using keypair files (recommended)
-// Note: svm::web_wallet with mnemonic_path works for file-based keypairs
-signer "deployer" "svm::web_wallet" {
+signer "deployer" "svm::secret_key" {
     description = "Program deployer and upgrade authority"
-    mnemonic_path = env.DEPLOYER_KEYPAIR_PATH
+    keypair_json = input.deployer_keypair_path
 }
 
-signer "maker" "svm::web_wallet" {
+signer "maker" "svm::secret_key" {
     description = "Maker account for creating offers"
-    mnemonic_path = env.MAKER_KEYPAIR_PATH
+    keypair_json = input.maker_keypair_path
 }
 
-signer "taker" "svm::web_wallet" {
+signer "taker" "svm::secret_key" {
     description = "Taker account for accepting offers"
-    mnemonic_path = env.TAKER_KEYPAIR_PATH
+    keypair_json = input.taker_keypair_path
 }
 
 // ============================================================================
@@ -93,6 +92,19 @@ action "deploy_escrow_vault" "svm::deploy_program" {
 // ============================================================================
 
 // ----------------------------------------------------------------------------
+// PDA DERIVATIONS - Store PDA calculations for reuse
+// ----------------------------------------------------------------------------
+
+// Store the offer PDA calculation result
+variable "offer_pda_result" {
+    description = "Offer PDA derived from program_id and offer_id"
+    value = svm::find_pda(
+        action.deploy_escrow_vault.program_id,
+        ["offer", svm::u64(input.offer_id_example)]
+    )
+}
+
+// ----------------------------------------------------------------------------
 // 1. MAKE_OFFER - Create a new escrow offer
 // ----------------------------------------------------------------------------
 
@@ -111,50 +123,36 @@ action "make_offer" "svm::process_instructions" {
             input.token_b_wanted_amount_example
         ]
 
+        // Token program specification
+        token_program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+
         // Define all required accounts
-        accounts {
-            associated_token_program {
-                public_key = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-            }
-            token_program {
-                public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-            }
-            system_program {
-                public_key = svm::system_program_id()
-            }
-            maker {
-                public_key = signer.maker.public_key
-            }
-            token_mint_a {
-                public_key = input.token_mint_a_example
-            }
-            token_mint_b {
-                public_key = input.token_mint_b_example
-            }
-            maker_token_account_a {
-                // ATA derived for maker + token_mint_a
-                public_key = svm::find_associated_token_address(
-                    signer.maker.public_key,
-                    input.token_mint_a_example
-                )
-            }
-            offer {
-                // PDA: seeds = ["offer", id.to_le_bytes()]
-                public_key = svm::find_pda(
-                    action.deploy_escrow_vault.program_id,
-                    ["offer", svm::encode_u64_le(input.offer_id_example)]
-                ).pda
-            }
-            vault {
-                // ATA owned by offer PDA for token_mint_a
-                public_key = svm::find_associated_token_address(
-                    svm::find_pda(
-                        action.deploy_escrow_vault.program_id,
-                        ["offer", svm::encode_u64_le(input.offer_id_example)]
-                    ).pda,
-                    input.token_mint_a_example
-                )
-            }
+        maker {
+            public_key = signer.maker.public_key
+        }
+        token_mint_a {
+            public_key = input.token_mint_a_example
+        }
+        token_mint_b {
+            public_key = input.token_mint_b_example
+        }
+        maker_token_account_a {
+            // ATA derived for maker + token_mint_a
+            public_key = svm::get_associated_token_account(
+                signer.maker.public_key,
+                input.token_mint_a_example
+            )
+        }
+        offer {
+            // PDA: seeds = ["offer", id.to_le_bytes()]
+            public_key = variable.offer_pda_result.pda
+        }
+        vault {
+            // ATA owned by offer PDA for token_mint_a
+            public_key = svm::get_associated_token_account(
+                variable.offer_pda_result.pda,
+                input.token_mint_a_example
+            )
         }
 
         payer {
@@ -188,62 +186,48 @@ action "take_offer" "svm::process_instructions" {
         // No instruction arguments required
         instruction_args = []
 
+        // Token program specification
+        token_program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+
         // Define all required accounts
-        accounts {
-            associated_token_program {
-                public_key = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-            }
-            token_program {
-                public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-            }
-            system_program {
-                public_key = svm::system_program_id()
-            }
-            taker {
-                public_key = signer.taker.public_key
-            }
-            maker {
-                public_key = signer.maker.public_key
-            }
-            token_mint_a {
-                public_key = input.token_mint_a_example
-            }
-            token_mint_b {
-                public_key = input.token_mint_b_example
-            }
-            taker_token_account_a {
-                public_key = svm::find_associated_token_address(
-                    signer.taker.public_key,
-                    input.token_mint_a_example
-                )
-            }
-            taker_token_account_b {
-                public_key = svm::find_associated_token_address(
-                    signer.taker.public_key,
-                    input.token_mint_b_example
-                )
-            }
-            maker_token_account_b {
-                public_key = svm::find_associated_token_address(
-                    signer.maker.public_key,
-                    input.token_mint_b_example
-                )
-            }
-            offer {
-                public_key = svm::find_pda(
-                    action.deploy_escrow_vault.program_id,
-                    ["offer", svm::encode_u64_le(input.offer_id_example)]
-                ).pda
-            }
-            vault {
-                public_key = svm::find_associated_token_address(
-                    svm::find_pda(
-                        action.deploy_escrow_vault.program_id,
-                        ["offer", svm::encode_u64_le(input.offer_id_example)]
-                    ).pda,
-                    input.token_mint_a_example
-                )
-            }
+        taker {
+            public_key = signer.taker.public_key
+        }
+        maker {
+            public_key = signer.maker.public_key
+        }
+        token_mint_a {
+            public_key = input.token_mint_a_example
+        }
+        token_mint_b {
+            public_key = input.token_mint_b_example
+        }
+        taker_token_account_a {
+            public_key = svm::get_associated_token_account(
+                signer.taker.public_key,
+                input.token_mint_a_example
+            )
+        }
+        taker_token_account_b {
+            public_key = svm::get_associated_token_account(
+                signer.taker.public_key,
+                input.token_mint_b_example
+            )
+        }
+        maker_token_account_b {
+            public_key = svm::get_associated_token_account(
+                signer.maker.public_key,
+                input.token_mint_b_example
+            )
+        }
+        offer {
+            public_key = variable.offer_pda_result.pda
+        }
+        vault {
+            public_key = svm::get_associated_token_account(
+                variable.offer_pda_result.pda,
+                input.token_mint_a_example
+            )
         }
 
         payer {
@@ -279,41 +263,30 @@ action "refund_offer" "svm::process_instructions" {
         // No instruction arguments required
         instruction_args = []
 
+        // Token program specification
+        token_program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+
         // Define all required accounts
-        accounts {
-            token_program {
-                public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-            }
-            system_program {
-                public_key = svm::system_program_id()
-            }
-            maker {
-                public_key = signer.maker.public_key
-            }
-            token_mint_a {
-                public_key = input.token_mint_a_example
-            }
-            maker_token_account_a {
-                public_key = svm::find_associated_token_address(
-                    signer.maker.public_key,
-                    input.token_mint_a_example
-                )
-            }
-            offer {
-                public_key = svm::find_pda(
-                    action.deploy_escrow_vault.program_id,
-                    ["offer", svm::encode_u64_le(input.offer_id_example)]
-                ).pda
-            }
-            vault {
-                public_key = svm::find_associated_token_address(
-                    svm::find_pda(
-                        action.deploy_escrow_vault.program_id,
-                        ["offer", svm::encode_u64_le(input.offer_id_example)]
-                    ).pda,
-                    input.token_mint_a_example
-                )
-            }
+        maker {
+            public_key = signer.maker.public_key
+        }
+        token_mint_a {
+            public_key = input.token_mint_a_example
+        }
+        maker_token_account_a {
+            public_key = svm::get_associated_token_account(
+                signer.maker.public_key,
+                input.token_mint_a_example
+            )
+        }
+        offer {
+            public_key = variable.offer_pda_result.pda
+        }
+        vault {
+            public_key = svm::get_associated_token_account(
+                variable.offer_pda_result.pda,
+                input.token_mint_a_example
+            )
         }
 
         payer {
@@ -367,19 +340,13 @@ output "make_offer_slot" {
 
 output "offer_pda" {
     description = "Offer PDA address"
-    value = svm::find_pda(
-        action.deploy_escrow_vault.program_id,
-        ["offer", svm::encode_u64_le(input.offer_id_example)]
-    ).pda
+    value = variable.offer_pda_result.pda
 }
 
 output "vault_address" {
     description = "Vault token account address"
-    value = svm::find_associated_token_address(
-        svm::find_pda(
-            action.deploy_escrow_vault.program_id,
-            ["offer", svm::encode_u64_le(input.offer_id_example)]
-        ).pda,
+    value = svm::get_associated_token_account(
+        variable.offer_pda_result.pda,
         input.token_mint_a_example
     )
 }

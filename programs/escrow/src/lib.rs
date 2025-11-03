@@ -10,7 +10,7 @@ pub mod error;
 pub mod instructions;
 pub mod state;
 
-declare_id!("Fg4Z535CdMU5cBoKJG2VWTGJFQggBWWkqJBMMFbGvezA");
+declare_id!("CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek");
 
 #[program]
 pub mod escrow_vault {

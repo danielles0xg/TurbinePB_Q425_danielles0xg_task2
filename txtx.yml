@@ -20,10 +20,15 @@ environments:
     commitment_level: confirmed
 
     # Example Token Mints (Devnet USDC and USDT)
-    token_mint_a_example: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"  # Devnet USDC
-    token_mint_b_example: "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"  # Devnet USDT
+    token_mint_a_example: "BChiNFHrMigfXDWMZwGVD3VcV7UsPjXWCa1mHiSUuE4z"  # Devnet USDC
+    token_mint_b_example: "6iJoooAT2ejx9FjAknVBAVNWsoYzS7bvZ45WNoJjtsgk"  # Devnet USDT
 
     # Offer Configuration
     offer_id_example: 1
-    token_a_offered_amount_example: 1000000000 
-    token_b_wanted_amount_example: 2000000000
+    token_a_offered_amount_example: 1000000000
+    token_b_wanted_amount_example: 1000000000
+
+    # Keypair Paths (can be overridden by environment variables)
+    deployer_keypair_path: "~/.config/solana/id.json"
+    maker_keypair_path: "~/.config/solana/id.json"
+    taker_keypair_path: "~/.config/solana/id.json"

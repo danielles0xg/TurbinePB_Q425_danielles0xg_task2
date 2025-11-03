@@ -1,0 +1,13 @@
+[2025-11-02--22-48-19 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2025-11-02--22-48-19 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2025-11-02--22-48-19 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: J2R4Yt3UA9VhnVhhvkr8yiJ45fM5iLW7ex6tW3xucTox
+[2025-11-02--22-48-19 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [59, 30, 9, 156, 206, 96, 127, 83, 237, 209, 20, 157, 95, 100, 150, 134, 136, 146, 9, 0, 127, 126, 19, 32, 232, 144, 106, 201, 187, 53, 138, 152, 252, 243, 118, 242, 228, 57, 175, 241, 123, 39, 57, 23, 74, 251, 97, 178, 54, 169, 209, 43, 241, 195, 161, 159, 205, 207, 27, 186, 81, 89, 22, 99]
+[2025-11-02--22-48-19 INFO txtx::svm::deploy_program] Pending - Sending transaction 1/322
+[2025-11-02--22-48-20 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2025-11-02--22-48-21 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey HRo51rssmbaw1kGaj7e4XfU2sjfp5nrAzYNYNmqjfbYn
+[2025-11-02--22-48-21 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2025-11-02--22-50-12 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2025-11-02--22-50-12 INFO txtx::svm::deploy_program] Pending - Sending transaction 320/322
+[2025-11-02--22-50-13 INFO txtx::svm::deploy_program] Buffer Authority Transferred - Buffer authority has been transferred to authority signer
+[2025-11-02--22-50-15 INFO txtx::svm::deploy_program] Program Upgraded - Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek has been upgraded
+[2025-11-02--22-50-16 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer

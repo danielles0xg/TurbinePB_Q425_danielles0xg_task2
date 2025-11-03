@@ -1,0 +1,13 @@
+[2025-11-02--22-52-55 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2025-11-02--22-52-55 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2025-11-02--22-52-55 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: H4DKpdJ58ktzqfdE7oud14NygpqRY2nxGDkcJfCg7zg4
+[2025-11-02--22-52-55 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [201, 90, 66, 43, 235, 23, 183, 210, 127, 18, 224, 44, 98, 143, 70, 96, 29, 144, 163, 235, 247, 142, 209, 38, 169, 140, 61, 47, 44, 166, 4, 45, 238, 141, 171, 41, 229, 170, 141, 212, 171, 105, 81, 60, 126, 57, 122, 60, 105, 88, 79, 148, 199, 154, 35, 153, 115, 222, 33, 167, 73, 168, 87, 29]
+[2025-11-02--22-52-55 INFO txtx::svm::deploy_program] Pending - Sending transaction 1/322
+[2025-11-02--22-52-56 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2025-11-02--22-52-58 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey GLzLha2Ug5YgAwmE1Q4dmkKTmK1KiQBxrv8D9TNKaRtQ
+[2025-11-02--22-52-58 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2025-11-02--22-54-48 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2025-11-02--22-54-49 INFO txtx::svm::deploy_program] Pending - Sending transaction 320/322
+[2025-11-02--22-54-49 INFO txtx::svm::deploy_program] Buffer Authority Transferred - Buffer authority has been transferred to authority signer
+[2025-11-02--22-54-50 INFO txtx::svm::deploy_program] Program Upgraded - Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek has been upgraded
+[2025-11-02--22-54-52 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer
