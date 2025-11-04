@@ -6,3 +6,8 @@
 [2025-11-02--22-59-06 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
 [2025-11-02--22-59-08 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey 96prw6WDHePz9JhaSM1MfiqrGiQnc7zHbLr4tGSYv6x3
 [2025-11-02--22-59-09 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2025-11-02--23-00-58 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2025-11-02--23-00-58 INFO txtx::svm::deploy_program] Pending - Sending transaction 320/322
+[2025-11-02--23-00-59 INFO txtx::svm::deploy_program] Buffer Authority Transferred - Buffer authority has been transferred to authority signer
+[2025-11-02--23-01-00 INFO txtx::svm::deploy_program] Program Upgraded - Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek has been upgraded
+[2025-11-02--23-01-02 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer

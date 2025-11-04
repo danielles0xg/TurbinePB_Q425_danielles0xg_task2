@@ -1,0 +1,8 @@
+[2025-11-02--23-04-14 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2025-11-02--23-04-14 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2025-11-02--23-04-14 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: 2MEURqXHusj7B38nvEUfTLjcuWDvTByeg9XpZ7mDyddz
+[2025-11-02--23-04-14 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [61, 53, 251, 49, 128, 62, 135, 56, 65, 91, 55, 7, 244, 174, 221, 144, 237, 110, 4, 250, 196, 197, 8, 202, 7, 108, 31, 63, 16, 23, 199, 200, 20, 10, 137, 118, 134, 36, 55, 145, 240, 178, 150, 167, 185, 53, 90, 198, 134, 217, 92, 185, 66, 211, 98, 90, 190, 76, 203, 88, 118, 135, 6, 241]
+[2025-11-02--23-04-14 INFO txtx::svm::deploy_program] Pending - Sending transaction 1/322
+[2025-11-02--23-04-14 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2025-11-02--23-04-16 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey 8v2bcTB11WPJfrbS9BDpmfcZ2cABChGLWVzmHTADkjRD
+[2025-11-02--23-04-17 INFO txtx::svm::deploy_program] Account Created - Program buffer account created

@@ -73,6 +73,6 @@ pub fn refund_offer(ctx: Context<RefundOffer>) -> Result<()> {
         &ctx.accounts.offer.to_account_info(),
         &ctx.accounts.token_program,
          signers_seeds
-    ).map_err(|_| ErrorCode::FailedRefundClosure);
+    ).map_err(|_| ErrorCode::FailedRefundClosure)?;
     Ok(())
 }

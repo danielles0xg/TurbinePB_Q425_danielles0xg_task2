@@ -1,0 +1,72 @@
+[2025-11-02--23-21-19 INFO actix_server::builder] starting 5 workers
+[2025-11-02--23-21-19 INFO actix_server::server] Tokio runtime found; starting in existing Tokio runtime
+[2025-11-02--23-21-19 INFO actix_server::server] starting service: "actix-web-service-[::1]:8488", workers: 5, listening on: [::1]:8488
+[2025-11-02--23-21-19 INFO actix_server::server] starting service: "actix-web-service-127.0.0.1:8488", workers: 5, listening on: 127.0.0.1:8488
+[2025-11-02--23-21-25 INFO actix_web::middleware::logger] ::1 "GET / HTTP/1.1" 200 1965 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.002035
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /txtx-supervisor-ui.90514c2d.css HTTP/1.1" 200 22161 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.002481
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /txtx-supervisor-ui.99c10e92.js HTTP/1.1" 200 2325762 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.061717
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /favicon.663a8240.png HTTP/1.1" 200 342 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000228
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 186 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.001022
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /dist.483c20b9.js HTTP/1.1" 200 12371 "http://localhost:8488/txtx-supervisor-ui.99c10e92.js" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000971
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /dist.051b5b61.js HTTP/1.1" 200 17180 "http://localhost:8488/txtx-supervisor-ui.99c10e92.js" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.002893
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /evm.1e3a3500.js HTTP/1.1" 200 10863 "http://localhost:8488/txtx-supervisor-ui.99c10e92.js" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.001066
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /favicon.663a8240.png HTTP/1.1" 200 342 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000470
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /svm.29dfc2c8.js HTTP/1.1" 200 161576 "http://localhost:8488/txtx-supervisor-ui.99c10e92.js" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.009204
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 31 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000140
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 31 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000185
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 24 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000161
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 824 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000660
+[2025-11-02--23-21-26 INFO actix_web::middleware::logger] ::1 "GET /GT-America-Mono-Regular.2265c4bf.woff2 HTTP/1.1" 200 36220 "http://localhost:8488/txtx-supervisor-ui.90514c2d.css" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000639
+[2025-11-02--23-21-28 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000286
+[2025-11-02--23-21-29 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000248
+[2025-11-02--23-21-30 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000415
+[2025-11-02--23-21-31 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000248
+[2025-11-02--23-21-33 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000243
+[2025-11-02--23-21-34 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000154
+[2025-11-02--23-21-36 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000356
+[2025-11-02--23-21-38 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000316
+[2025-11-02--23-21-38 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2025-11-02--23-21-38 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2025-11-02--23-21-38 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: GErH6EDjRuKprb8Ek131DwcpDvkUDpkgQFoCGBKesHgS
+[2025-11-02--23-21-39 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [69, 174, 253, 9, 70, 6, 205, 84, 82, 109, 151, 117, 201, 214, 17, 145, 122, 187, 134, 115, 176, 176, 221, 186, 95, 161, 118, 93, 144, 192, 88, 108, 226, 107, 146, 147, 164, 65, 43, 33, 71, 75, 69, 57, 34, 20, 173, 207, 243, 56, 63, 205, 67, 241, 51, 109, 183, 223, 237, 64, 228, 60, 114, 143]
+[2025-11-02--23-21-39 INFO txtx::svm::deploy_program] Pending - Sending transaction 1/322
+[2025-11-02--23-21-40 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2025-11-02--23-21-40 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey EgUg8Kxx48Jp9ezJJd7iNTJXL7PVFH1VitYGRWqarB3G
+[2025-11-02--23-21-41 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2025-11-02--23-23-39 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2025-11-02--23-23-39 INFO txtx::svm::deploy_program] Pending - Sending transaction 320/322
+[2025-11-02--23-23-40 INFO txtx::svm::deploy_program] Buffer Authority Transferred - Buffer authority has been transferred to authority signer
+[2025-11-02--23-23-48 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000522
+[2025-11-02--23-23-50 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000733
+[2025-11-02--23-23-51 INFO txtx::svm::deploy_program] Program Upgraded - Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek has been upgraded
+[2025-11-02--23-23-53 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer
+[2025-11-02--23-23-55 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000220
+[2025-11-02--23-23-59 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000308
+[2025-11-02--23-24-02 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000441
+[2025-11-02--23-24-18 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000443
+[2025-11-02--23-24-19 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000170
+[2025-11-02--23-24-47 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000436
+[2025-11-02--23-24-47 ERROR txtx::svm::send_transaction] Failed - Failed to broadcast transaction
+[2025-11-02--23-24-47 ERROR txtx::svm::send_transaction] Failed - error: unable to send and confirm transaction (RPC response error -32002: Transaction simulation failed: Error processing Instruction 0: custom program error: 0xbc4; 5 log messages:
+  Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek invoke [1]
+  Program log: Instruction: MakeOffer
+  Program log: AnchorError caused by account: maker_token_account_a. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.
+  Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek consumed 5653 of 200000 compute units
+  Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek failed: custom program error: 0xbc4
+)
+[2025-11-02--23-24-47 ERROR txtx::svm::send_transaction] Failed - Failed to broadcast transaction
+[2025-11-02--23-24-47 ERROR txtx::svm::send_transaction] Failed - error: unable to send and confirm transaction (RPC response error -32002: Transaction simulation failed: Error processing Instruction 0: custom program error: 0xbc4; 5 log messages:
+  Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek invoke [1]
+  Program log: Instruction: RefundOffer
+  Program log: AnchorError caused by account: maker_token_account_a. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.
+  Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek consumed 4528 of 200000 compute units
+  Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek failed: custom program error: 0xbc4
+)
+[2025-11-02--23-31-49 INFO actix_server::server] SIGINT received; starting forced shutdown
+[2025-11-02--23-31-49 INFO actix_server::worker] force shutdown worker, closing 1 connections
+[2025-11-02--23-31-49 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-31-49 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-31-49 INFO actix_web::middleware::logger] ::1 "GET /gql/v1/subscriptions HTTP/1.1" 101 131233 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 623.200690
+[2025-11-02--23-31-49 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-31-49 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-31-49 INFO actix_server::accept] accept thread stopped

@@ -1,0 +1,18 @@
+[2025-11-02--23-20-57 INFO actix_server::builder] starting 5 workers
+[2025-11-02--23-20-57 INFO actix_server::server] Tokio runtime found; starting in existing Tokio runtime
+[2025-11-02--23-20-57 INFO actix_server::server] starting service: "actix-web-service-[::1]:8488", workers: 5, listening on: [::1]:8488
+[2025-11-02--23-20-57 INFO actix_server::server] starting service: "actix-web-service-127.0.0.1:8488", workers: 5, listening on: 127.0.0.1:8488
+[2025-11-02--23-21-00 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.002035
+[2025-11-02--23-21-02 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000806
+[2025-11-02--23-21-03 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000282
+[2025-11-02--23-21-04 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000256
+[2025-11-02--23-21-04 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000804
+[2025-11-02--23-21-10 INFO actix_web::middleware::logger] ::1 "POST /gql/v1/graphql HTTP/1.1" 200 38 "http://localhost:8488/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 0.000633
+[2025-11-02--23-21-12 INFO actix_server::server] SIGINT received; starting forced shutdown
+[2025-11-02--23-21-12 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-21-12 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-21-12 INFO actix_server::worker] force shutdown worker, closing 1 connections
+[2025-11-02--23-21-12 INFO actix_server::accept] accept thread stopped
+[2025-11-02--23-21-12 INFO actix_server::worker] force shutdown worker, closing 1 connections
+[2025-11-02--23-21-12 INFO actix_server::worker] shutting down idle worker
+[2025-11-02--23-21-12 INFO actix_web::middleware::logger] ::1 "GET /gql/v1/subscriptions HTTP/1.1" 101 3204 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 13.612270

@@ -43,7 +43,7 @@ export async function createTestOffer(params: {
 
   // derive ESCROW PROGRAM PDA as offer by id
   const offerPDAAndBump = await connection.getPDAAndBump(
-    programClient.ESCROW_PROGRAM_ADDRESS,
+    programClient.ESCROW_VAULT_PROGRAM_ADDRESS,
     ["offer", offerId]
   );
 

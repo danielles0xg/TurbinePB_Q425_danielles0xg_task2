@@ -19,16 +19,17 @@ environments:
     rpc_api_url: https://api.devnet.solana.com
     commitment_level: confirmed
 
-    # Example Token Mints (Devnet USDC and USDT)
-    token_mint_a_example: "BChiNFHrMigfXDWMZwGVD3VcV7UsPjXWCa1mHiSUuE4z"  # Devnet USDC
-    token_mint_b_example: "6iJoooAT2ejx9FjAknVBAVNWsoYzS7bvZ45WNoJjtsgk"  # Devnet USDT
-
+    # Example Token Mints
+    token_mint_a_example: "BChiNFHrMigfXDWMZwGVD3VcV7UsPjXWCa1mHiSUuE4z"  # 4lp3ngl0w_1 token
+    token_mint_b_example: "6iJoooAT2ejx9FjAknVBAVNWsoYzS7bvZ45WNoJjtsgk"  # 4lp3ngl0w_2 token
+    maker_token_account_a: "Gec1vMrRN3SxTgqsJfxN9Vg6www9TMuyreRkixbBA8Ek"
+    maker_token_account_b: "5fW8vSyFth3AaPnWtNvgbxfXmAy9hHajjrvs6qG4K6t1"
     # Offer Configuration
-    offer_id_example: 1
+    offer_id_example: 7
     token_a_offered_amount_example: 1000000000
     token_b_wanted_amount_example: 1000000000
 
     # Keypair Paths (can be overridden by environment variables)
-    deployer_keypair_path: "~/.config/solana/id.json"
-    maker_keypair_path: "~/.config/solana/id.json"
-    taker_keypair_path: "~/.config/solana/id.json"
+    deployer_keypair_path: "/Users/danielg/.config/solana/id.json"
+    maker_keypair_path: "/Users/danielg/.config/solana/id.json"
+    taker_keypair_path: "/Users/danielg/.config/solana/id.json"

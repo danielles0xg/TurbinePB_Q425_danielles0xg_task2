@@ -45,7 +45,7 @@ describe("Escrow", () => {
   const tokenBWantedAmount = 1n * TOKEN;
 
   before(async () => {
-    connection = await connect("localnet");
+    connection = await connect();
 
     [admin, admin1, admin2] = await connection.createWallets(3, { airdropAmount: ONE_SOL });
 
@@ -95,6 +95,7 @@ describe("Escrow", () => {
         makerTokenAccountA: admin1TokenAccountA,
         tokenAOfferedAmount,
         tokenBWantedAmount,
+        offerId: BigInt(5),
       });
 
       // Verify the offer was created successfully by checking the vault balance
@@ -152,6 +153,7 @@ describe("Escrow", () => {
           makerTokenAccountA: admin1TokenAccountA,
           tokenAOfferedAmount: tooManyTokens,
           tokenBWantedAmount,
+          offerId: BigInt(13),
         });
         assert.fail("Expected the offer creation to fail but it succeeded");
       } catch (thrownObject) {
@@ -173,6 +175,7 @@ describe("Escrow", () => {
           makerTokenAccountA: admin1TokenAccountA,
           tokenAOfferedAmount,
           tokenBWantedAmount,
+          offerId: BigInt(12),
         });
         assert.fail("Expected the offer creation to fail but it succeeded");
       } catch (thrownObject) {
@@ -194,6 +197,7 @@ describe("Escrow", () => {
           makerTokenAccountA: admin1TokenAccountA,
           tokenAOfferedAmount,
           tokenBWantedAmount: 0n,
+          offerId: BigInt(11),
         });
         assert.fail("Expected the offer creation to fail but it succeeded");
       } catch (thrownObject) {
@@ -212,6 +216,7 @@ describe("Escrow", () => {
           makerTokenAccountA: admin1TokenAccountA,
           tokenAOfferedAmount: 0n,
           tokenBWantedAmount,
+          offerId: BigInt(10),
         });
         assert.fail("Expected the offer creation to fail but it succeeded");
       } catch (thrownObject) {
@@ -228,7 +233,7 @@ describe("Escrow", () => {
       // offset offer discriminator filtering to get all offer PDAs created 
       // from escrow address with such discriminator
       const getOffers = connection.getAccountsFactory(
-        programClient.ESCROW_PROGRAM_ADDRESS,
+        programClient.ESCROW_VAULT_PROGRAM_ADDRESS,
         OFFER_DISCRIMINATOR,
         getOfferDecoder(),
       );
@@ -288,6 +293,7 @@ describe("Escrow", () => {
         makerTokenAccountA: admin1TokenAccountA,
         tokenAOfferedAmount,
         tokenBWantedAmount,
+        offerId: BigInt(6),
       });
       testOffer = result.offer;
       testVault = result.vault;
@@ -342,6 +348,7 @@ describe("Escrow", () => {
         makerTokenAccountA: admin1TokenAccountA,
         tokenAOfferedAmount,
         tokenBWantedAmount: largeTokenBAmount,
+        offerId: BigInt(7),
       });
 
       const takeOfferInstruction = await programClient.getTakeOfferInstructionAsync({
@@ -385,6 +392,7 @@ describe("Escrow", () => {
         makerTokenAccountA: admin1TokenAccountA,
         tokenAOfferedAmount,
         tokenBWantedAmount,
+        offerId: BigInt(8),
       });
       testOffer = result.offer;
       testVault = result.vault;
@@ -439,6 +447,7 @@ describe("Escrow", () => {
         makerTokenAccountA: admin1TokenAccountA,
         tokenAOfferedAmount,
         tokenBWantedAmount,
+        offerId: BigInt(9),
       });
 
       const refundOfferInstruction = await programClient.getRefundOfferInstructionAsync({

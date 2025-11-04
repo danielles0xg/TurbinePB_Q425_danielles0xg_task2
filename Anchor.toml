@@ -7,14 +7,15 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-escrow_vault = "CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek"
+escrow_vault = "G6wr4yqocez7pjd1C9EGxeLhHnHrANKW7oMYxoWjUaA2"
 
 [registry]
-url = "https://api.devnet.solana.com"
+url = "https://api.apr.dev"
+
 
 [provider]
 cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "npx tsx .tests/create-codama-client.ts; npx tsx --test --test-reporter=spec tests/*.ts"
+test = "npx tsx ./create-codama-client.ts; npx tsx --test --test-reporter=spec tests/*.ts"

@@ -119,6 +119,6 @@ pub fn take_offer(ctx: Context<TakeOffer>) -> Result<()> {
         &ctx.accounts.offer.to_account_info(),
         &ctx.accounts.token_program,
         signers_seeds
-    );
+    )?;
     Ok(())
 }

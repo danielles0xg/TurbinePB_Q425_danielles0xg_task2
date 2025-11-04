@@ -1,0 +1,11 @@
+[2025-11-02--23-11-43 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2025-11-02--23-11-43 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2025-11-02--23-11-43 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: 2EQUPwKvv1EMFjuPyQjQa8JVvP48PDqYqSx8guy6J7Uk
+[2025-11-02--23-11-43 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [178, 15, 83, 90, 10, 199, 78, 72, 102, 230, 99, 91, 171, 72, 222, 119, 240, 214, 45, 249, 120, 65, 170, 3, 87, 173, 58, 86, 141, 7, 11, 221, 18, 74, 199, 23, 67, 30, 145, 188, 12, 93, 203, 0, 152, 243, 35, 41, 5, 184, 56, 158, 194, 40, 70, 139, 158, 27, 159, 139, 139, 158, 221, 153]
+[2025-11-02--23-11-43 INFO txtx::svm::deploy_program] Pending - Sending transaction 1/322
+[2025-11-02--23-11-43 ERROR txtx::svm::send_transaction] Failed - Failed to broadcast transaction
+[2025-11-02--23-11-43 ERROR txtx::svm::send_transaction] Failed - error: unable to send and confirm transaction (RPC response error -32002: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1; 3 log messages:
+  Program 11111111111111111111111111111111 invoke [1]
+  Transfer: insufficient lamports 1006049666, need 2681022096
+  Program 11111111111111111111111111111111 failed: custom program error: 0x1
+)

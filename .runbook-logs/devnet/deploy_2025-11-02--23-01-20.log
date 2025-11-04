@@ -1,0 +1,13 @@
+[2025-11-02--23-01-21 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2025-11-02--23-01-21 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2025-11-02--23-01-21 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: Avi6G1gcY6SvtAhoQ7Rq8uhKvwioqRcJ47d6ABKP5xPF
+[2025-11-02--23-01-21 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [156, 248, 85, 247, 219, 198, 203, 215, 111, 166, 251, 11, 200, 24, 113, 195, 58, 29, 135, 62, 193, 97, 169, 232, 19, 79, 215, 255, 89, 170, 236, 178, 147, 123, 109, 52, 191, 171, 130, 83, 164, 210, 14, 185, 19, 253, 110, 123, 215, 9, 179, 60, 91, 228, 217, 131, 56, 74, 177, 9, 119, 23, 111, 6]
+[2025-11-02--23-01-21 INFO txtx::svm::deploy_program] Pending - Sending transaction 1/322
+[2025-11-02--23-01-22 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2025-11-02--23-01-24 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey Hr7XLtUreQgnpQwPo7Ac3mxoAz2msASWboRGKQJ9quGB
+[2025-11-02--23-01-25 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2025-11-02--23-03-17 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2025-11-02--23-03-17 INFO txtx::svm::deploy_program] Pending - Sending transaction 320/322
+[2025-11-02--23-03-17 INFO txtx::svm::deploy_program] Buffer Authority Transferred - Buffer authority has been transferred to authority signer
+[2025-11-02--23-03-19 INFO txtx::svm::deploy_program] Program Upgraded - Program CGTffqQAYd8jbQTNVPzQ3onGopBrxvw87retJ6DW62ek has been upgraded
+[2025-11-02--23-03-20 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer

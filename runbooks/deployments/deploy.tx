@@ -107,202 +107,213 @@ variable "offer_pda_result" {
 // ----------------------------------------------------------------------------
 // 1. MAKE_OFFER - Create a new escrow offer
 // ----------------------------------------------------------------------------
+// Note: This assumes the maker already has initialized token accounts for both tokens
+// The accounts should exist before running this runbook
 
-action "make_offer" "svm::process_instructions" {
-    description = "Create an escrow offer to swap token A for token B"
+// action "make_offer" "svm::process_instructions" {
+//     description = "Create an escrow offer to swap token A for token B"
 
-    instruction {
-        program_idl = action.deploy_escrow_vault.program_idl
-        program_id = action.deploy_escrow_vault.program_id
-        instruction_name = "make_offer"
+//     instruction {
+//         program_idl = action.deploy_escrow_vault.program_idl
+//         program_id = action.deploy_escrow_vault.program_id
+//         instruction_name = "make_offer"
 
-        // Instruction arguments: id, token_a_offered_amount, token_b_wanted_amount
-        instruction_args = [
-            input.offer_id_example,
-            input.token_a_offered_amount_example,
-            input.token_b_wanted_amount_example
-        ]
+//         // Instruction arguments: id, token_a_offered_amount, token_b_wanted_amount
+//         instruction_args = [
+//             input.offer_id_example,
+//             input.token_a_offered_amount_example,
+//             input.token_b_wanted_amount_example
+//         ]
 
-        // Token program specification
-        token_program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+//         // Define all required accounts as individual blocks
+//         maker {
+//             public_key = signer.maker.public_key
+//         }
 
-        // Define all required accounts
-        maker {
-            public_key = signer.maker.public_key
-        }
-        token_mint_a {
-            public_key = input.token_mint_a_example
-        }
-        token_mint_b {
-            public_key = input.token_mint_b_example
-        }
-        maker_token_account_a {
-            // ATA derived for maker + token_mint_a
-            public_key = svm::get_associated_token_account(
-                signer.maker.public_key,
-                input.token_mint_a_example
-            )
-        }
-        offer {
-            // PDA: seeds = ["offer", id.to_le_bytes()]
-            public_key = variable.offer_pda_result.pda
-        }
-        vault {
-            // ATA owned by offer PDA for token_mint_a
-            public_key = svm::get_associated_token_account(
-                variable.offer_pda_result.pda,
-                input.token_mint_a_example
-            )
-        }
+//         token_mint_a {
+//             public_key = input.token_mint_a_example
+//         }
 
-        payer {
-            public_key = signer.maker.public_key
-        }
-    }
+//         token_mint_b {
+//             public_key = input.token_mint_b_example
+//         }
 
-    signers = [signer.maker]
-    commitment_level = "confirmed"
+//         maker_token_account_a {
+//             public_key = "Gec1vMrRN3SxTgqsJfxN9Vg6www9TMuyreRkixbBA8Ek"
+//             // svm::get_associated_token_account(
+//             //     signer.maker.public_key,
+//             //     input.token_mint_a_example
+//             // )
+//         }
 
-    postcondition {
-        condition = action.self.signature != null
-        otherwise = "halt"
-        message = "Failed to create offer"
-    }
-}
+//         offer {
+//             public_key = variable.offer_pda_result.pda
+//         }
+
+//         vault {
+//             public_key = svm::get_associated_token_account(
+//                 variable.offer_pda_result.pda,
+//                 input.token_mint_a_example
+//             )
+//         }
+
+//         token_program {
+//             public_key = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+//         }
+//     }
+
+//     signers = [signer.maker]
+//     commitment_level = "confirmed"
+
+//     post_condition {
+//         condition = action.self.signature != null
+//         otherwise = "halt"
+//         message = "Failed to create offer"
+//     }
+// }
 
 // ----------------------------------------------------------------------------
 // 2. TAKE_OFFER - Accept and complete an escrow offer
 // ----------------------------------------------------------------------------
 
-action "take_offer" "svm::process_instructions" {
-    description = "Accept an existing escrow offer and complete the swap"
-    depends_on = [action.make_offer]
+// action "take_offer" "svm::process_instructions" {
+//     description = "Accept an existing escrow offer and complete the swap"
+//     depends_on = [action.make_offer]
 
-    instruction {
-        program_idl = action.deploy_escrow_vault.program_idl
-        program_id = action.deploy_escrow_vault.program_id
-        instruction_name = "take_offer"
+//     instruction {
+//         program_idl = action.deploy_escrow_vault.program_idl
+//         program_id = action.deploy_escrow_vault.program_id
+//         instruction_name = "take_offer"
 
-        // No instruction arguments required
-        instruction_args = []
+//         // No instruction arguments required
+//         instruction_args = [
+//             input.offer_id_example,
+//             input.token_a_offered_amount_example,
+//             input.token_b_wanted_amount_example
+//         ]
 
-        // Token program specification
-        token_program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+//         // Define all required accounts
+//         taker {
+//             public_key = signer.taker.public_key
+//         }
 
-        // Define all required accounts
-        taker {
-            public_key = signer.taker.public_key
-        }
-        maker {
-            public_key = signer.maker.public_key
-        }
-        token_mint_a {
-            public_key = input.token_mint_a_example
-        }
-        token_mint_b {
-            public_key = input.token_mint_b_example
-        }
-        taker_token_account_a {
-            public_key = svm::get_associated_token_account(
-                signer.taker.public_key,
-                input.token_mint_a_example
-            )
-        }
-        taker_token_account_b {
-            public_key = svm::get_associated_token_account(
-                signer.taker.public_key,
-                input.token_mint_b_example
-            )
-        }
-        maker_token_account_b {
-            public_key = svm::get_associated_token_account(
-                signer.maker.public_key,
-                input.token_mint_b_example
-            )
-        }
-        offer {
-            public_key = variable.offer_pda_result.pda
-        }
-        vault {
-            public_key = svm::get_associated_token_account(
-                variable.offer_pda_result.pda,
-                input.token_mint_a_example
-            )
-        }
+//         maker {
+//             public_key = signer.maker.public_key
+//         }
 
-        payer {
-            public_key = signer.taker.public_key
-        }
-    }
+//         token_mint_a {
+//             public_key = input.token_mint_a_example
+//         }
 
-    signers = [signer.taker]
-    commitment_level = "confirmed"
+//         token_mint_b {
+//             public_key = input.token_mint_b_example
+//         }
 
-    postcondition {
-        condition = action.self.signature != null
-        otherwise = "halt"
-        message = "Failed to take offer"
-    }
-}
+//         taker_token_account_a {
+//             public_key = svm::get_associated_token_account(
+//                 signer.taker.public_key,
+//                 input.token_mint_a_example
+//             )
+//         }
+
+//         taker_token_account_b {
+//             public_key = svm::get_associated_token_account(
+//                 signer.taker.public_key,
+//                 input.token_mint_b_example
+//             )
+//         }
+
+//         maker_token_account_b {
+//             public_key = svm::get_associated_token_account(
+//                 signer.maker.public_key,
+//                 input.token_mint_b_example
+//             )
+//         }
+
+//         offer {
+//             public_key = variable.offer_pda_result.pda
+//         }
+
+//         vault {
+//             public_key = svm::get_associated_token_account(
+//                 variable.offer_pda_result.pda,
+//                 input.token_mint_a_example
+//             )
+//         }
+
+//         token_program {
+//             public_key = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+//         }
+//     }
+
+//     signers = [signer.taker]
+//     commitment_level = "confirmed"
+
+//     postcondition {
+//         condition = action.self.signature != null
+//         otherwise = "halt"
+//         message = "Failed to take offer"
+//     }
+// }
 
 // ----------------------------------------------------------------------------
 // 3. REFUND_OFFER - Cancel an offer and retrieve deposited tokens
 // ----------------------------------------------------------------------------
+// COMMENTED OUT: This action conflicts with take_offer since both consume the offer
+// Uncomment and comment out take_offer if you want to test refund instead
 
-action "refund_offer" "svm::process_instructions" {
-    description = "Refund an escrow offer and return tokens to maker"
-
-    // Note: This action is commented out by default as it would conflict with take_offer
-    // Uncomment and adjust dependencies when you want to test refund instead of take
-
-    instruction {
-        program_idl = action.deploy_escrow_vault.program_idl
-        program_id = action.deploy_escrow_vault.program_id
-        instruction_name = "refund_offer"
-
-        // No instruction arguments required
-        instruction_args = []
-
-        // Token program specification
-        token_program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-
-        // Define all required accounts
-        maker {
-            public_key = signer.maker.public_key
-        }
-        token_mint_a {
-            public_key = input.token_mint_a_example
-        }
-        maker_token_account_a {
-            public_key = svm::get_associated_token_account(
-                signer.maker.public_key,
-                input.token_mint_a_example
-            )
-        }
-        offer {
-            public_key = variable.offer_pda_result.pda
-        }
-        vault {
-            public_key = svm::get_associated_token_account(
-                variable.offer_pda_result.pda,
-                input.token_mint_a_example
-            )
-        }
-
-        payer {
-            public_key = signer.maker.public_key
-        }
-    }
-
-    signers = [signer.maker]
-    commitment_level = "confirmed"
-
-    postcondition {
-        condition = action.self.signature != null
-        otherwise = "halt"
-        message = "Failed to refund offer"
-    }
-}
+// action "refund_offer" "svm::process_instructions" {
+//     description = "Refund an escrow offer and return tokens to maker"
+//
+//     instruction {
+//         program_idl = action.deploy_escrow_vault.program_idl
+//         program_id = action.deploy_escrow_vault.program_id
+//         instruction_name = "refund_offer"
+//
+//         // No instruction arguments required
+//         instruction_args = []
+//
+//         // Define all required accounts
+//         maker {
+//             public_key = signer.maker.public_key
+//         }
+//
+//         token_mint_a {
+//             public_key = input.token_mint_a_example
+//         }
+//
+//         maker_token_account_a {
+//             public_key = svm::get_associated_token_account(
+//                 signer.maker.public_key,
+//                 input.token_mint_a_example
+//             )
+//         }
+//
+//         offer {
+//             public_key = variable.offer_pda_result.pda
+//         }
+//
+//         vault {
+//             public_key = svm::get_associated_token_account(
+//                 variable.offer_pda_result.pda,
+//                 input.token_mint_a_example
+//             )
+//         }
+//
+//         token_program {
+//             public_key = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+//         }
+//     }
+//
+//     signers = [signer.maker]
+//     commitment_level = "confirmed"
+//
+//     postcondition {
+//         condition = action.self.signature != null
+//         otherwise = "halt"
+//         message = "Failed to refund offer"
+//     }
+// }
 
 // ============================================================================
 // OUTPUTS - Display deployment and transaction results
@@ -328,15 +339,15 @@ output "deployment_slot" {
     value = action.deploy_escrow_vault.slot
 }
 
-output "make_offer_signature" {
-    description = "make_offer transaction signature"
-    value = action.make_offer.signature
-}
+// output "make_offer_signature" {
+//     description = "make_offer transaction signature"
+//     value = action.make_offer.signature
+// }
 
-output "make_offer_slot" {
-    description = "Slot number for make_offer transaction"
-    value = action.make_offer.slot
-}
+// output "make_offer_slot" {
+//     description = "Slot number for make_offer transaction"
+//     value = action.make_offer.slot
+// }
 
 output "offer_pda" {
     description = "Offer PDA address"
@@ -351,15 +362,15 @@ output "vault_address" {
     )
 }
 
-output "take_offer_signature" {
-    description = "take_offer transaction signature (if executed)"
-    value = action.take_offer.signature
-}
+// output "take_offer_signature" {
+//     description = "take_offer transaction signature (if executed)"
+//     value = action.take_offer.signature
+// }
 
-output "refund_offer_signature" {
-    description = "refund_offer transaction signature (if executed)"
-    value = action.refund_offer.signature
-}
+// output "refund_offer_signature" {
+//     description = "refund_offer transaction signature (if executed)"
+//     value = action.refund_offer.signature
+// }
 
 // ============================================================================
 // USAGE INSTRUCTIONS
